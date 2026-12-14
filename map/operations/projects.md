@@ -64,7 +64,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 - **Route**: `PUT /automate/projects/{projectId}.json`
 - **Auth**: `basic_auth`
-- **Signature**: `def update_project(project_id: int, body: AutomateBuildsJsonRequest | AutomateBuildsJsonRequestDict, *, request_options: RequestOptionsOrDict | None = None)`
+- **Signature**: `def update_project(project_id: int, body: AutomateProjectsJsonRequest | AutomateProjectsJsonRequestDict, *, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `project_id`, `body`
 - **Params**: `project_id` — path `projectId` · `body` — JSON body
 - **Returns (parsed)**: `Project`
@@ -73,7 +73,7 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 
 | Type | Source |
 | --- | --- |
-| `AutomateBuildsJsonRequest` | `browserstack/models/automate_builds_json_request.py` |
-| `AutomateBuildsJsonRequestDict` | `browserstack/models/automate_builds_json_request.py` |
+| `AutomateProjectsJsonRequest` | `browserstack/models/automate_projects_json_request.py` |
+| `AutomateProjectsJsonRequestDict` | `browserstack/models/automate_projects_json_request.py` |
 | `Project` | `browserstack/models/project.py` |
 

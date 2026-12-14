@@ -241,12 +241,12 @@ Sub-pages chunk per `###` block: each block is self-contained given the table ab
 
 | Group | Count | Directory (module = `<type_name>.py`) |
 | --- | --- | --- |
-| Models (`SdkBaseModel` pydantic classes) | 10 | `browserstack/models/` |
+| Models (`SdkBaseModel` pydantic classes) | 11 | `browserstack/models/` |
 | Enums (`Enum` over `str`) — Python member names + wire values | 2 | `browserstack/models/enums/` |
 
 Conventions: a model is a `SdkBaseModel` (pydantic) class; in this SDK every field's wire name is its Python name — no field carries a `Field(alias=…)`. An omittable field is annotated `Optional[T]` and defaults to `UNSET`, and one that may also be explicitly null is `OptionalNullable[T]`; both come from `core` and neither is `typing.Optional` — there is no `None` arm unless the spec declared the property nullable, so passing `None` to the first is a type error rather than a value that serializes.
 
-Every model and enum also has an **input companion**, exported beside it from the same package (`AutomateBuildsJsonRequest` ↔ `AutomateBuildsJsonRequestDict`). Wherever a signature names the companion you may pass either the model instance or a plain dict with the same keys, whichever reads better at the call site. An enum is a real `Enum` subclass over `str`; its companion is spelled `<Name>OrStr` or `<Name>OrInt` (`Status1` ↔ `Status1OrStr`) and additionally accepts a wire value this SDK version does not know.
+Every model and enum also has an **input companion**, exported beside it from the same package (`AutomateBuildsJsonRequest` ↔ `AutomateBuildsJsonRequestDict`). Wherever a signature names the companion you may pass either the model instance or a plain dict with the same keys, whichever reads better at the call site. An enum is a real `Enum` subclass over `str`; its companion is spelled `<Name>OrStr` or `<Name>OrInt` (`StatusBrowserStackAutomateRestSessionsApi` ↔ `StatusBrowserStackAutomateRestSessionsApiOrStr`) and additionally accepts a wire value this SDK version does not know.
 
 Import paths by content type (`from <package> import <Name>`):
 

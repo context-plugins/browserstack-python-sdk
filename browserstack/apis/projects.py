@@ -20,7 +20,7 @@ from ..core import (
     text_decoder,
     unwrap,
 )
-from ..models.automate_builds_json_request import AutomateBuildsJsonRequest, AutomateBuildsJsonRequestDict
+from ..models.automate_projects_json_request import AutomateProjectsJsonRequest, AutomateProjectsJsonRequestDict
 from ..models.project import Project
 from ..models.project_detail import ProjectDetail
 from ..models.status_message import StatusMessage
@@ -93,7 +93,7 @@ class Projects:
     def update_project(
         self,
         project_id: int,
-        body: AutomateBuildsJsonRequest | AutomateBuildsJsonRequestDict,
+        body: AutomateProjectsJsonRequest | AutomateProjectsJsonRequestDict,
         *,
         request_options: RequestOptionsOrDict | None = None,
     ) -> Project:
@@ -189,7 +189,7 @@ class AsyncProjects:
     async def update_project(
         self,
         project_id: int,
-        body: AutomateBuildsJsonRequest | AutomateBuildsJsonRequestDict,
+        body: AutomateProjectsJsonRequest | AutomateProjectsJsonRequestDict,
         *,
         request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> Project:
@@ -304,7 +304,7 @@ class ProjectsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
     def update_project(
         self,
         project_id: int,
-        body: AutomateBuildsJsonRequest | AutomateBuildsJsonRequestDict,
+        body: AutomateProjectsJsonRequest | AutomateProjectsJsonRequestDict,
         *,
         request_options: RequestOptionsOrDict | None = None,
     ) -> ApiResult[Project, RawError]:
@@ -323,7 +323,7 @@ class ProjectsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
             url_template=self._server.default("/automate/projects/{projectId}.json"),
             path_params=[param[int]("projectId", project_id)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=json_body[AutomateBuildsJsonRequest | AutomateBuildsJsonRequestDict](body),
+            body=json_body[AutomateProjectsJsonRequest | AutomateProjectsJsonRequestDict](body),
             auth_scheme=self._auth.basic_auth,
             decoder=json_decoder[Project],
             error_mapper=raw_error_response,
@@ -422,7 +422,7 @@ class AsyncProjectsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
     async def update_project(
         self,
         project_id: int,
-        body: AutomateBuildsJsonRequest | AutomateBuildsJsonRequestDict,
+        body: AutomateProjectsJsonRequest | AutomateProjectsJsonRequestDict,
         *,
         request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[Project, RawError]:
@@ -441,7 +441,7 @@ class AsyncProjectsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
             url_template=self._server.default("/automate/projects/{projectId}.json"),
             path_params=[param[int]("projectId", project_id)],
             headers=[param[UUID]("Idempotency-Key", uuid4())],
-            body=json_body[AutomateBuildsJsonRequest | AutomateBuildsJsonRequestDict](body),
+            body=json_body[AutomateProjectsJsonRequest | AutomateProjectsJsonRequestDict](body),
             auth_scheme=self._auth.basic_auth,
             decoder=async_json_decoder[Project],
             error_mapper=raw_error_response,

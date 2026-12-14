@@ -764,7 +764,7 @@ except ApiError as e:
 </details>
 
 <details>
-<summary><code>def update_project(project_id: int, body: AutomateBuildsJsonRequest | AutomateBuildsJsonRequestDict, *, request_options: RequestOptionsOrDict | None = None) -> Project</code></summary>
+<summary><code>def update_project(project_id: int, body: AutomateProjectsJsonRequest | AutomateProjectsJsonRequestDict, *, request_options: RequestOptionsOrDict | None = None) -> Project</code></summary>
 
 <dl>
 <dd>
@@ -788,7 +788,7 @@ Send a `PUT` request.
 
 ```python
 try:
-    response = client.projects.update_project(1, AutomateBuildsJsonRequest())
+    response = client.projects.update_project(1, AutomateProjectsJsonRequest())
     # TODO: Handle 'response' of type Project
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type RawError
@@ -798,7 +798,7 @@ except ApiError as e:
 
 ```python
 try:
-    response = await async_client.projects.update_project(1, AutomateBuildsJsonRequest())
+    response = await async_client.projects.update_project(1, AutomateProjectsJsonRequest())
     # TODO: Handle 'response' of type Project
 except ApiError as e:
     ...  # TODO: Handle 'e.error' of type RawError
@@ -815,7 +815,7 @@ except ApiError as e:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>project_id</code> | <code>int</code> | Value sent with the request. |
-| <code>body</code> | <code>[AutomateBuildsJsonRequest](browserstack/models/automate_builds_json_request.py) \| [AutomateBuildsJsonRequestDict](browserstack/models/automate_builds_json_request.py)</code> | The request body. |
+| <code>body</code> | <code>[AutomateProjectsJsonRequest](browserstack/models/automate_projects_json_request.py) \| [AutomateProjectsJsonRequestDict](browserstack/models/automate_projects_json_request.py)</code> | The request body. |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](browserstack/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>

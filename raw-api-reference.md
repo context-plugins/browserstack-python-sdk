@@ -804,7 +804,7 @@ match result:
 </details>
 
 <details>
-<summary><code>def update_project(project_id: int, body: AutomateBuildsJsonRequest | AutomateBuildsJsonRequestDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Project, RawError]</code></summary>
+<summary><code>def update_project(project_id: int, body: AutomateProjectsJsonRequest | AutomateProjectsJsonRequestDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[Project, RawError]</code></summary>
 
 <dl>
 <dd>
@@ -827,7 +827,7 @@ Send a `PUT` request.
 **Sync**
 
 ```python
-result = client.projects.with_raw_response.update_project(1, AutomateBuildsJsonRequest())
+result = client.projects.with_raw_response.update_project(1, AutomateProjectsJsonRequest())
 match result:
     case Success(payload=payload):
         ...  # TODO: Handle 'payload' of type Project
@@ -838,7 +838,7 @@ match result:
 **Async**
 
 ```python
-result = await async_client.projects.with_raw_response.update_project(1, AutomateBuildsJsonRequest())
+result = await async_client.projects.with_raw_response.update_project(1, AutomateProjectsJsonRequest())
 match result:
     case Success(payload=payload):
         ...  # TODO: Handle 'payload' of type Project
@@ -857,7 +857,7 @@ match result:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>project_id</code> | <code>int</code> | Value sent with the request. |
-| <code>body</code> | <code>[AutomateBuildsJsonRequest](browserstack/models/automate_builds_json_request.py) \| [AutomateBuildsJsonRequestDict](browserstack/models/automate_builds_json_request.py)</code> | The request body. |
+| <code>body</code> | <code>[AutomateProjectsJsonRequest](browserstack/models/automate_projects_json_request.py) \| [AutomateProjectsJsonRequestDict](browserstack/models/automate_projects_json_request.py)</code> | The request body. |
 | <code>request_options</code> | <code>[RequestOptionsOrDict](browserstack/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>

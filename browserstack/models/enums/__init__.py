@@ -1,4 +1,12 @@
 from .status import Status, StatusOrStr
-from .status1 import Status1, Status1OrStr
+from .status_browser_stack_automate_rest_sessions_api import (
+    StatusBrowserStackAutomateRestSessionsApi,
+    StatusBrowserStackAutomateRestSessionsApiOrStr,
+)
 
-__all__ = ["Status", "Status1", "Status1OrStr", "StatusOrStr"]
+__all__ = [
+    "Status",
+    "StatusBrowserStackAutomateRestSessionsApi",
+    "StatusBrowserStackAutomateRestSessionsApiOrStr",
+    "StatusOrStr",
+]
